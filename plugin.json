@@ -20,8 +20,8 @@
           "Consulta mis emisores y el estado del servicio Cefidia"
         ],
         "websiteURL": "https://www.cefidia.com/",
-        "logo": "./assets/cefidia-icon.svg",
-        "composerIcon": "./assets/cefidia-icon.svg",
+        "logo": "./assets/cefidia-icon.png",
+        "composerIcon": "./assets/cefidia-icon-composer.png",
         "brandColor": "#087E83",
         "developerName": "AUGE TEC, S.A.S. de C.V."
       },

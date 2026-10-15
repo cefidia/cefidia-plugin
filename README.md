@@ -14,7 +14,8 @@ The plugin connects to Cefidia's existing hosted MCP server. It does not host a 
 - `plugin.json`: plugin manifest, listing draft, and review cases
 - `mcp.json`: Cefidia MCP server and OAuth configuration
 - `skills/cefidia-invoicing/SKILL.md`: usage and transaction guidance
-- `assets/cefidia-icon.svg`: plugin icon
+- `assets/cefidia-icon.png`: 512 × 512 listing icon with the official Cefidia mark on a brand-color background
+- `assets/cefidia-icon-composer.png`: supplied 180 × 180 Cefidia app icon for the composer
 
 This repository is a development draft. Cefidia's linked terms and privacy pages currently identify themselves as legal drafts with incomplete fields; the public listing metadata intentionally does not claim that they are published policies. The plugin is not ready for submission to a public plugin directory until those policies are finalized, a support contact is published, and a real demo recording is prepared. The review cases in the manifest are drafts, not a claim that public review has passed.
 
