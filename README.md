@@ -1,39 +1,43 @@
-# Cefidia plugin
+# Plugin de Cefidia
 
-Plugin package for connecting ChatGPT or another compatible MCP client to Cefidia's CFDI 4.0 service.
+Plugin para conectar ChatGPT u otro cliente MCP compatible con el servicio de CFDI 4.0 de Cefidia.
 
-- MCP endpoint: `https://cefidia.com/mcp` (OAuth dynamic client registration)
-- Cefidia documentation: <https://docs.cefidia.com>
-- Supported country: Mexico
-- Publisher shown in the draft listing: AUGE TEC, S.A.S. de C.V.
+- Servidor MCP: `https://cefidia.com/mcp` (OAuth con registro dinámico de clientes)
+- Documentación de Cefidia: <https://docs.cefidia.com>
+- País: México
+- Editor que aparece en el borrador de la ficha: AUGE TEC, S.A.S. de C.V.
 
-The plugin connects to Cefidia's existing hosted MCP server. It does not host a separate billing or invoicing service. Stamping consumes prepaid Cefidia credit; the current published price is MXN $2 per stamped document, VAT included. Credit is purchased through Cefidia using Mercado Pago. The plugin does not process payment details.
+El plugin se conecta al servidor MCP alojado por Cefidia; no aloja un servicio de facturación independiente. Timbrar consume saldo prepagado de Cefidia. El precio publicado actualmente es de $2 MXN, IVA incluido, por comprobante timbrado. El saldo se recarga en Cefidia mediante Mercado Pago. El plugin no procesa datos de pago.
 
-## Package contents
+## Instalación
 
-- `plugin.json`: plugin manifest, listing draft, and review cases
-- `mcp.json`: Cefidia MCP server and OAuth configuration
-- `skills/cefidia-invoicing/SKILL.md`: usage and transaction guidance
-- `assets/cefidia-icon.png`: 512 × 512 listing icon with the official Cefidia mark on a brand-color background
-- `assets/cefidia-icon-composer.png`: supplied 180 × 180 Cefidia app icon for the composer
+Este repositorio aún no corresponde a una publicación en el directorio público de plugins. Mientras tanto, puedes conectar el servidor MCP directamente:
 
-This repository is a development draft. Cefidia's linked terms and privacy pages currently identify themselves as legal drafts with incomplete fields; the public listing metadata intentionally does not claim that they are published policies. The plugin is not ready for submission to a public plugin directory until those policies are finalized, a support contact is published, and a real demo recording is prepared. The review cases in the manifest are drafts, not a claim that public review has passed.
+### ChatGPT
 
-## Create a GitHub Release
+1. Abre **Plugins** en ChatGPT y selecciona **+ → Agregar servidor MCP personalizado**.
+2. Escribe **Cefidia** como nombre y usa `https://cefidia.com/mcp` como URL del servidor.
+3. Elige OAuth si se solicita autenticación y completa el acceso en Cefidia.
+4. Revisa los permisos y selecciona **Crear como plugin**. Después, instálalo desde tu directorio de plugins y selecciónalo en un chat nuevo.
 
-The workflow in `.github/workflows/release-plugin.yml` builds a ZIP and attaches it to a GitHub Release whenever a version tag is pushed. It packages the plugin as `cefidia/` at the archive root, as expected by the plugin package layout.
+La disponibilidad de MCP con acciones de escritura depende del plan y la configuración del espacio de trabajo. Consulta la [guía oficial de OpenAI para conectar un servidor MCP personalizado](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
-1. Update `version` in `plugin.json`.
-2. Commit and push the change.
-3. Create and push a matching tag, for example `v0.1.0` for version `0.1.0`:
+### Claude
 
-   ```sh
-   git tag v0.1.0
-   git push origin v0.1.0
-   ```
+En Claude, agrega Cefidia como un conector MCP personalizado y completa la autorización de OAuth. Sigue la [guía de conexión de Claude de Cefidia](https://docs.cefidia.com/empezar/conectar-claude/). Usa el mismo servidor: `https://cefidia.com/mcp`.
 
-The workflow checks that the tag matches the manifest version. It uses the repository's automatically provided `GITHUB_TOKEN` to create the release and upload `cefidia-<version>.zip`; no personal access token or extra secret is needed. GitHub Actions must be enabled, and the token must have permission to create releases.
+El ZIP que se adjunte a los GitHub Releases es el paquete del plugin para su distribución y revisión. Descargarlo desde GitHub no significa que Cefidia ya aparezca en el directorio público de ChatGPT o Codex.
 
-## License
+## Contenido del paquete
 
-No open-source license has been selected for this repository. Public visibility alone does not grant permission to reuse or redistribute its code.
+- `plugin.json`: manifiesto del plugin, borrador de ficha y casos de revisión
+- `mcp.json`: configuración de OAuth y del servidor MCP de Cefidia
+- `skills/cefidia-invoicing/SKILL.md`: guía de uso y confirmación de operaciones
+- `assets/cefidia-icon.png`: icono de 512 × 512 para el directorio, con el logotipo oficial de Cefidia sobre el color de marca
+- `assets/cefidia-icon-composer.png`: icono de 180 × 180 proporcionado para el compositor
+
+Este repositorio es un borrador de desarrollo. Las páginas de términos y privacidad de Cefidia se identifican actualmente como borradores legales y tienen campos pendientes; por eso, los metadatos del plugin no las presentan como políticas publicadas. El plugin todavía no está listo para enviarse al directorio público: antes deben publicarse las políticas finales, un medio de contacto de soporte y una grabación real de demostración. Los casos de revisión del manifiesto también son borradores; no indican que el plugin ya haya aprobado una revisión pública.
+
+## Licencia
+
+Aún no se ha elegido una licencia de código abierto para este repositorio. Que sea público no concede por sí solo permiso para reutilizar o redistribuir su contenido.

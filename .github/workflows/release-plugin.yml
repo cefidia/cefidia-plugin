@@ -1,4 +1,4 @@
-name: Build and publish plugin ZIP
+name: Crear y publicar ZIP del plugin
 
 on:
   push:
@@ -12,10 +12,10 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out tagged source
+      - name: Descargar el código de la versión etiquetada
         uses: actions/checkout@v7.0.1
 
-      - name: Build plugin ZIP
+      - name: Crear el ZIP del plugin
         id: package
         shell: bash
         run: |
@@ -24,7 +24,7 @@ jobs:
           version="${tag#v}"
           manifest_version="$(jq -r '.version // empty' plugin.json)"
           if [[ -z "$manifest_version" || "$version" != "$manifest_version" ]]; then
-            echo "Tag $tag must match plugin.json version (found: ${manifest_version:-missing})." >&2
+            echo "La etiqueta $tag debe coincidir con la versión de plugin.json (detectada: ${manifest_version:-no encontrada})." >&2
             exit 1
           fi
 
@@ -37,18 +37,20 @@ jobs:
           echo "archive=$archive" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Create release and attach ZIP
+      - name: Crear GitHub Release y adjuntar el ZIP
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
+          version="${{ steps.package.outputs.version }}"
+          archive="${{ steps.package.outputs.archive }}"
           if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" "${{ steps.package.outputs.archive }}" --clobber
+            gh release upload "$tag" "$archive" --clobber
           else
-            gh release create "$tag" "${{ steps.package.outputs.archive }}" \
+            gh release create "$tag" "$archive" \
               --verify-tag \
-              --title "Cefidia plugin ${{ steps.package.outputs.version }}" \
-              --generate-notes
+              --title "Plugin de Cefidia $version" \
+              --notes "Paquete del plugin de Cefidia, versión $version. Las instrucciones de instalación están en el README."
           fi
