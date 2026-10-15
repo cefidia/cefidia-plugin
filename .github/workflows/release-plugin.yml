@@ -1,0 +1,54 @@
+name: Build and publish plugin ZIP
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v7.0.1
+
+      - name: Build plugin ZIP
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          manifest_version="$(jq -r '.version // empty' plugin.json)"
+          if [[ -z "$manifest_version" || "$version" != "$manifest_version" ]]; then
+            echo "Tag $tag must match plugin.json version (found: ${manifest_version:-missing})." >&2
+            exit 1
+          fi
+
+          staging="$(mktemp -d)"
+          mkdir -p "$staging/cefidia"
+          cp plugin.json mcp.json "$staging/cefidia/"
+          cp -R assets skills "$staging/cefidia/"
+          archive="$GITHUB_WORKSPACE/cefidia-${version}.zip"
+          (cd "$staging" && zip -qr "$archive" cefidia)
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Create release and attach ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${{ steps.package.outputs.archive }}" --clobber
+          else
+            gh release create "$tag" "${{ steps.package.outputs.archive }}" \
+              --verify-tag \
+              --title "Cefidia plugin ${{ steps.package.outputs.version }}" \
+              --generate-notes
+          fi
