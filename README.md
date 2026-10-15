@@ -11,22 +11,26 @@ El plugin se conecta al servidor MCP alojado por Cefidia; no aloja un servicio d
 
 ## Instalación
 
-Este repositorio aún no corresponde a una publicación en el directorio público de plugins. Mientras tanto, puedes conectar el servidor MCP directamente:
+El paquete incluye la configuración del servidor MCP en `mcp.json` y las instrucciones del plugin. En ChatGPT o Codex no hace falta agregar el servidor MCP por separado; durante la instalación, el usuario sólo debe autorizar el acceso a Cefidia mediante OAuth.
 
-### ChatGPT
+### ChatGPT y Codex desde GitHub
 
-1. Abre **Plugins** en ChatGPT y selecciona **+ → Agregar servidor MCP personalizado**.
-2. Escribe **Cefidia** como nombre y usa `https://cefidia.com/mcp` como URL del servidor.
-3. Elige OAuth si se solicita autenticación y completa el acceso en Cefidia.
-4. Revisa los permisos y selecciona **Crear como plugin**. Después, instálalo desde tu directorio de plugins y selecciónalo en un chat nuevo.
+1. Instala Codex CLI si aún no lo tienes y agrega el catálogo de este repositorio:
 
-La disponibilidad de MCP con acciones de escritura depende del plan y la configuración del espacio de trabajo. Consulta la [guía oficial de OpenAI para conectar un servidor MCP personalizado](https://developers.openai.com/plugins/deploy/connect-chatgpt).
+   ```sh
+   codex plugin marketplace add cefidia/cefidia-plugin
+   ```
+
+2. En la aplicación de escritorio de ChatGPT/Codex, abre el directorio de plugins, selecciona **Plugins de Cefidia** e instala **Cefidia CFDI**.
+3. Autoriza el acceso en Cefidia cuando aparezca la pantalla de OAuth. Después puedes elegir el plugin desde un chat nuevo.
+
+La instalación agrega el plugin y su conexión MCP de una vez. OAuth sigue siendo necesario para vincular la cuenta de cada usuario. Esta distribución desde GitHub es un catálogo del repositorio para la aplicación de escritorio; todavía no equivale a estar listado en el directorio público universal.
+
+Cuando se apruebe la publicación pública, los usuarios podrán instalar Cefidia desde el directorio público de plugins y autorizar su cuenta, sin agregar el MCP manualmente.
 
 ### Claude
 
-En Claude, agrega Cefidia como un conector MCP personalizado y completa la autorización de OAuth. Sigue la [guía de conexión de Claude de Cefidia](https://docs.cefidia.com/empezar/conectar-claude/). Usa el mismo servidor: `https://cefidia.com/mcp`.
-
-El ZIP que se adjunte a los GitHub Releases es el paquete del plugin para su distribución y revisión. Descargarlo desde GitHub no significa que Cefidia ya aparezca en el directorio público de ChatGPT o Codex.
+Claude no instala este paquete de ChatGPT/Codex. Para usar Cefidia en Claude, agrega el servidor MCP de Cefidia como conector personalizado y autoriza OAuth. Sigue la [guía de conexión de Claude de Cefidia](https://docs.cefidia.com/empezar/conectar-claude/); la URL del servidor es `https://cefidia.com/mcp`.
 
 ## Contenido del paquete
 
