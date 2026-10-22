@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cefidia",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Prepara y administra facturas CFDI 4.0 de México con Cefidia.",
   "author": {
     "name": "AUGE TEC, S.A.S. de C.V."
@@ -85,10 +85,10 @@
             }
           ]
         },
-        "demo_recording_url": "https://www.youtube.com/watch?v=aaIRPz_NJv8"
+        "demo_recording_url": "https://youtu.be/AgiZqgxuHiU"
       },
       "publication": {
-        "release_notes": "Actualiza los metadatos del plugin para la ficha pública: categoría Finance y enlaces de privacidad, términos y demostración.",
+        "release_notes": "Actualiza el video de demostración del plugin para mostrar su uso con Claude.",
         "countries": [
           "MX"
         ]
