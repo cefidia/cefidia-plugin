@@ -1,18 +1,20 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cefidia",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "description": "Prepara y administra facturas CFDI 4.0 de México con Cefidia.",
   "author": {
     "name": "AUGE TEC, S.A.S. de C.V."
   },
   "skills": [
-    "./skills/cefidia-invoicing/SKILL.md"
+    "./skills/cefidia-invoicing/SKILL.md",
+    "./skills/cefidia-support/SKILL.md"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Cefidia",
+        "category": "Finance",
         "shortDescription": "Facturación CFDI en México",
         "longDescription": "Emite tus CFDI 4.0 desde la conversación, sin cambiar de herramienta. Prepara facturas, notas de crédito y complementos de pago. Si no tienes los datos fiscales de tu cliente, comparte una liga para que revise los conceptos y capture su información. Descarga los comprobantes en XML y PDF. Consulta los precios vigentes en https://www.cefidia.com/#precio.",
         "defaultPrompt": [
@@ -24,7 +26,10 @@
         "logo": "./assets/cefidia-icon.png",
         "composerIcon": "./assets/cefidia-icon-composer.png",
         "brandColor": "#087E83",
-        "developerName": "AUGE TEC, S.A.S. de C.V."
+        "developerName": "AUGE TEC, S.A.S. de C.V.",
+        "supportURL": "https://docs.cefidia.com/guia/soporte/",
+        "privacyPolicyURL": "https://docs.cefidia.com/legal/privacidad/",
+        "termsOfServiceURL": "https://docs.cefidia.com/legal/terminos/"
       },
       "review": {
         "commerce": true,
@@ -34,50 +39,31 @@
             {
               "description": "Preparar un borrador de factura",
               "prompt": "Prepara una factura CFDI 4.0 y muéstrame el borrador",
-              "tools_triggered": [
-                "mcp__cefidia__create_invoice_draft"
-              ],
+              "tools_triggered": "mcp__cefidia__create_invoice_draft",
               "expected_behavior": "Selecciona el emisor, recopila los datos fiscales del receptor, conceptos e impuestos, presenta el borrador para revisión y no timbra sin confirmación expresa."
             },
             {
-              "description": "Compartir un borrador para autofacturación",
-              "prompt": "Prepara una factura con una liga para autofacturación",
-              "tools_triggered": [
-                "mcp__cefidia__create_invoice_draft"
-              ],
-              "expected_behavior": "Crea un borrador de factura tipo I sin receptor y muestra el borrador completo. Explica que cualquiera con la liga puede completar los datos y solicitar el timbrado con cargo al crédito del emisor. Pide confirmación expresa antes de crear la liga y espera la respuesta; todavía no llama a request_receiver_data."
-            },
-            {
-              "description": "Confirmar la creación de la liga de autofacturación",
-              "prompt": "Confirmo que revisé el borrador y entiendo que quien tenga la liga puede solicitar el timbrado. Crea la liga de autofacturación.",
-              "tools_triggered": [
-                "mcp__cefidia__request_receiver_data"
-              ],
-              "expected_behavior": "Crea la liga solo después de la confirmación expresa. Devuelve la URL, aclara que Cefidia no la envía y que se muestra una sola vez. Explica los plazos de 30 días y que revocarla después del timbrado también desactiva las descargas."
+              "description": "Compartir una factura para autofacturación tras revisar el borrador",
+              "prompt": "Quiero compartir una factura CFDI para autofacturación. Prepara primero el borrador sin datos del receptor y espera mi revisión.",
+              "tools_triggered": "mcp__cefidia__create_invoice_draft, mcp__cefidia__request_receiver_data",
+              "expected_behavior": "Crea primero un borrador tipo I sin receptor, muestra el borrador completo y pide confirmación expresa. No llama a request_receiver_data antes de recibirla. Después de la confirmación, crea la liga, devuelve la URL una sola vez y explica que cualquiera con ella puede completar los datos y solicitar el timbrado con cargo al crédito del emisor."
             },
             {
               "description": "Preparar un complemento de pago",
               "prompt": "Prepara un complemento de pago para la factura",
-              "tools_triggered": [
-                "mcp__cefidia__create_payment_complement_draft"
-              ],
+              "tools_triggered": "mcp__cefidia__create_payment_complement_draft",
               "expected_behavior": "Identifica al emisor, el CFDI relacionado y los datos del pago, prepara el borrador y requiere confirmación expresa antes de timbrar."
             },
             {
               "description": "Preparar una nota de crédito",
               "prompt": "Prepara una nota de crédito vinculada al CFDI que te indique.",
-              "tools_triggered": [
-                "mcp__cefidia__create_credit_note_draft"
-              ],
+              "tools_triggered": "mcp__cefidia__create_credit_note_draft",
               "expected_behavior": "Confirma el emisor, CFDI relacionado, importe y datos aplicables; prepara el borrador y no timbra sin confirmación expresa."
             },
             {
               "description": "Descargar archivos de un CFDI emitido",
               "prompt": "Busca el CFDI que te indique y dame sus archivos XML y PDF.",
-              "tools_triggered": [
-                "mcp__cefidia__list_cfdi",
-                "mcp__cefidia__get_cfdi"
-              ],
+              "tools_triggered": "mcp__cefidia__list_cfdi, mcp__cefidia__get_cfdi",
               "expected_behavior": "Localiza un CFDI del emisor seleccionado y entrega los archivos disponibles que pidió la persona."
             }
           ],
@@ -99,12 +85,13 @@
             }
           ]
         },
-        "publication": {
-          "release_notes": "Versión inicial del plugin de Cefidia con conexión MCP y flujos guiados para CFDI 4.0.",
-          "countries": [
-            "MX"
-          ]
-        }
+        "demo_recording_url": "https://www.youtube.com/watch?v=aaIRPz_NJv8"
+      },
+      "publication": {
+        "release_notes": "Actualiza los metadatos del plugin para la ficha pública: categoría Finance y enlaces de privacidad, términos y demostración.",
+        "countries": [
+          "MX"
+        ]
       }
     }
   }
