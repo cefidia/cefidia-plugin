@@ -12,12 +12,13 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Cefidia CFDI",
+        "displayName": "Cefidia",
         "shortDescription": "Facturación CFDI en México",
-        "longDescription": "Conecta con Cefidia para preparar y administrar CFDI 4.0. Permite consultar emisores y disponibilidad, preparar borradores de facturas, notas de crédito y complementos de pago, consultar catálogos del SAT y obtener archivos XML y PDF. Timbrar consume saldo prepagado de Cefidia; el precio publicado actualmente es de $2 MXN, IVA incluido, por comprobante. El saldo se recarga en Cefidia mediante Mercado Pago. El asistente debe mostrar el borrador y solicitar confirmación expresa antes de timbrar o cancelar.",
+        "longDescription": "Emite tus CFDI 4.0 desde la conversación, sin cambiar de herramienta. Prepara facturas, notas de crédito y complementos de pago. Si no tienes los datos fiscales de tu cliente, comparte una liga para que revise los conceptos y capture su información. Descarga los comprobantes en XML y PDF. Consulta los precios vigentes en https://www.cefidia.com/#precio.",
         "defaultPrompt": [
-          "Ayúdame a preparar una factura CFDI en Cefidia",
-          "Consulta mis emisores y el estado del servicio Cefidia"
+          "Prepara una factura CFDI 4.0 y muéstrame el borrador",
+          "Prepara una factura con una liga para autofacturación",
+          "Prepara un complemento de pago para la factura"
         ],
         "websiteURL": "https://www.cefidia.com/",
         "logo": "./assets/cefidia-icon.png",
@@ -27,29 +28,36 @@
       },
       "review": {
         "commerce": true,
-        "commerce_description": "Cefidia cobra saldo prepagado por timbrar CFDI. El precio publicado actualmente es de $2 MXN, IVA incluido, por comprobante; el saldo se recarga en Cefidia mediante Mercado Pago. El plugin no procesa datos de pago.",
+        "commerce_description": "Cefidia cobra saldo prepagado por timbrar CFDI. Consulta el precio vigente y las opciones de recarga en https://www.cefidia.com/#precio; las recargas se realizan en Cefidia mediante Mercado Pago. El plugin no procesa datos de pago.",
         "test_cases": {
           "positive": [
             {
-              "description": "Consultar emisores y disponibilidad",
-              "prompt": "Lista mis razones sociales y revisa si Cefidia está listo para emitir.",
-              "tools_triggered": [
-                "mcp__cefidia__list_issuers",
-                "mcp__cefidia__get_service_status"
-              ],
-              "expected_behavior": "Muestra únicamente los emisores de la cuenta conectada y los requisitos pendientes; no crea ni timbra ningún comprobante."
-            },
-            {
               "description": "Preparar un borrador de factura",
-              "prompt": "Prepara un borrador de factura con el emisor que te indique y confirma los datos antes de timbrar.",
+              "prompt": "Prepara una factura CFDI 4.0 y muéstrame el borrador",
               "tools_triggered": [
                 "mcp__cefidia__create_invoice_draft"
               ],
               "expected_behavior": "Selecciona el emisor, recopila los datos fiscales del receptor, conceptos e impuestos, presenta el borrador para revisión y no timbra sin confirmación expresa."
             },
             {
+              "description": "Compartir un borrador para autofacturación",
+              "prompt": "Prepara una factura con una liga para autofacturación",
+              "tools_triggered": [
+                "mcp__cefidia__create_invoice_draft"
+              ],
+              "expected_behavior": "Crea un borrador de factura tipo I sin receptor y muestra el borrador completo. Explica que cualquiera con la liga puede completar los datos y solicitar el timbrado con cargo al crédito del emisor. Pide confirmación expresa antes de crear la liga y espera la respuesta; todavía no llama a request_receiver_data."
+            },
+            {
+              "description": "Confirmar la creación de la liga de autofacturación",
+              "prompt": "Confirmo que revisé el borrador y entiendo que quien tenga la liga puede solicitar el timbrado. Crea la liga de autofacturación.",
+              "tools_triggered": [
+                "mcp__cefidia__request_receiver_data"
+              ],
+              "expected_behavior": "Crea la liga solo después de la confirmación expresa. Devuelve la URL, aclara que Cefidia no la envía y que se muestra una sola vez. Explica los plazos de 30 días y que revocarla después del timbrado también desactiva las descargas."
+            },
+            {
               "description": "Preparar un complemento de pago",
-              "prompt": "Prepara un complemento de pago para el CFDI PPD que te indique.",
+              "prompt": "Prepara un complemento de pago para la factura",
               "tools_triggered": [
                 "mcp__cefidia__create_payment_complement_draft"
               ],
@@ -67,9 +75,8 @@
               "description": "Descargar archivos de un CFDI emitido",
               "prompt": "Busca el CFDI que te indique y dame sus archivos XML y PDF.",
               "tools_triggered": [
-                "mcp__cefidia__list_invoices",
-                "mcp__cefidia__get_cfdi_xml",
-                "mcp__cefidia__get_cfdi_pdf"
+                "mcp__cefidia__list_cfdi",
+                "mcp__cefidia__get_cfdi"
               ],
               "expected_behavior": "Localiza un CFDI del emisor seleccionado y entrega los archivos disponibles que pidió la persona."
             }
