@@ -1,0 +1,14 @@
+{
+  "name": "cefidia-marketplace",
+  "description": "Plugins de AUGE TEC para servicios de Cefidia",
+  "owner": {
+    "name": "AUGE TEC, S.A.S. de C.V."
+  },
+  "plugins": [
+    {
+      "name": "cefidia",
+      "source": "./claude-plugin",
+      "description": "Facturación CFDI 4.0 de México mediante Cefidia"
+    }
+  ]
+}

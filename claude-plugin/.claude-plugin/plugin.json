@@ -1,0 +1,21 @@
+{
+  "name": "cefidia",
+  "displayName": "Cefidia",
+  "version": "0.2.0",
+  "description": "Emite facturas CFDI 4.0 de México con Cefidia; timbra y cancela un PAC autorizado por el SAT. Algunas herramientas cobran saldo, envían al SAT, borran datos o cambian accesos (ver README).",
+  "author": {
+    "name": "AUGE TEC, S.A.S. de C.V.",
+    "url": "https://www.cefidia.com/"
+  },
+  "homepage": "https://www.cefidia.com/",
+  "keywords": [
+    "cfdi",
+    "factura",
+    "sat",
+    "mexico",
+    "facturacion"
+  ],
+  "license": "Apache-2.0",
+  "repository": "https://github.com/cefidia/cefidia-plugin",
+  "privacyPolicyUrl": "https://docs.cefidia.com/legal/privacidad/"
+}

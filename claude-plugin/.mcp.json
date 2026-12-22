@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cefidia": {
+      "type": "http",
+      "url": "https://cefidia.com/mcp"
+    }
+  }
+}
